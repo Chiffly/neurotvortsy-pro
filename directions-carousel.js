@@ -11,9 +11,7 @@
   const cards = [...stage.querySelectorAll('.direction-card')];
   const prev = root.querySelector('.direction-prev');
   const next = root.querySelector('.direction-next');
-  const picker = root.querySelector('select');
   const motion = root.querySelector('.direction-motion');
-  const status = root.querySelector('.direction-position');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const small = matchMedia('(max-width:760px)');
   let active = 2;
@@ -64,8 +62,6 @@
       card.setAttribute('aria-hidden', String(!shown));
       if (d===0) card.setAttribute('aria-current','true'); else card.removeAttribute('aria-current');
     });
-    picker.value = String(active);
-    status.textContent = `${active+1} / ${count} · ${cards[active].dataset.title}`;
   }
   function select(index, focusCard = false) {
     const previous = cards[active];
@@ -76,7 +72,6 @@
   }
   prev.addEventListener('click', () => select(active-1));
   next.addEventListener('click', () => select(active+1));
-  picker.addEventListener('change', () => select(Number(picker.value)));
   motion.addEventListener('click', () => {
     const video = cards[active].querySelector('video');
     manualPause = video ? !video.paused : !manualPause;
@@ -140,6 +135,6 @@
     if(video)video.addEventListener('error',()=>{video.dataset.failed='true';if(card===cards[active])motion.hidden=true;});
   });
   root.classList.add('is-ready');
-  root.querySelectorAll('.direction-arrow,.direction-toolbar,.direction-hint').forEach(el=>el.hidden=false);
+  root.querySelectorAll('.direction-arrow').forEach(el=>el.hidden=false);
   layout();media();
 })();
