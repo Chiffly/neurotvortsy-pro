@@ -1,7 +1,7 @@
 /* Depth layout / circular distance adapted from React Bits DepthCarousel.
  * Copyright (c) 2026 David Haz. MIT + Commons Clause; react-bits-license.txt.
  * Vanilla JS adaptation: symmetric five-card layout, accessible selection,
- * existing work dialogs, active-only video and touch gestures.
+ * inline-only media, active-only video and touch gestures.
  */
 (() => {
   'use strict';
@@ -11,12 +11,10 @@
   const cards = [...stage.querySelectorAll('.direction-card')];
   const prev = root.querySelector('.direction-prev');
   const next = root.querySelector('.direction-next');
-  const motion = root.querySelector('.direction-motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const small = matchMedia('(max-width:760px)');
   let active = 2;
   let inView = false;
-  let manualPause = reduced.matches || Boolean(navigator.connection?.saveData);
   let drag = null;
   let suppressClickUntil = 0;
   const count = cards.length;
@@ -27,20 +25,16 @@
     return d;
   }
   function media() {
-    const dialogOpen = Boolean(document.querySelector('dialog[open]'));
     cards.forEach((card, index) => {
       const video = card.querySelector('video');
       if (!video) return;
-      const shouldPlay = index === active && inView && !document.hidden && !manualPause && !dialogOpen;
+      const shouldPlay = index === active && inView && !document.hidden && !reduced.matches && !navigator.connection?.saveData;
       if (shouldPlay) {
         if (!video.src) video.src = video.dataset.previewSrc;
         video.muted = true;
-        video.play().catch(() => { if (index === active) motion.textContent = 'Смотреть превью'; });
+        video.play().catch(() => {});
       } else video.pause();
     });
-    const video = cards[active].querySelector('video');
-    motion.hidden = !video || video.dataset.failed === 'true';
-    motion.textContent = manualPause ? 'Смотреть превью' : 'Пауза превью';
   }
   function layout() {
     const width = cards[0].getBoundingClientRect().width || 340;
@@ -58,27 +52,19 @@
       card.style.zIndex = String(10-a);
       card.style.pointerEvents = shown ? 'auto' : 'none';
       card.toggleAttribute('data-active', d===0);
-      card.tabIndex = d===0 ? 0 : -1;
       card.setAttribute('aria-hidden', String(!shown));
       if (d===0) card.setAttribute('aria-current','true'); else card.removeAttribute('aria-current');
     });
   }
   function select(index, focusCard = false) {
-    const previous = cards[active];
     active = wrap(index);
     layout();
     media();
-    if (focusCard || document.activeElement === previous) cards[active].focus({preventScroll:true});
+    if (focusCard) stage.focus({preventScroll:true});
   }
   prev.addEventListener('click', () => select(active-1));
   next.addEventListener('click', () => select(active+1));
-  motion.addEventListener('click', () => {
-    const video = cards[active].querySelector('video');
-    manualPause = video ? !video.paused : !manualPause;
-    media();
-  });
-  // Capture before the existing data-direction handler: side card moves to
-  // centre; only the centre opens the existing work/lesson dialog.
+  // Side cards move into the centre; media never opens a dialog.
   stage.addEventListener('click', event => {
     const card = event.target.closest('.direction-card');
     if (!card) return;
@@ -125,15 +111,10 @@
   new ResizeObserver(layout).observe(stage);
   new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;media();},{threshold:.2}).observe(stage);
   document.addEventListener('visibilitychange',media);
-  document.querySelectorAll('dialog').forEach(dialog=>new MutationObserver(media).observe(dialog,{attributes:true,attributeFilter:['open']}));
-  reduced.addEventListener('change',()=>{manualPause=reduced.matches;layout();media();});
+  reduced.addEventListener('change',()=>{layout();media();});
   small.addEventListener('change',layout);
   window.addEventListener('pagehide',()=>cards.forEach(c=>c.querySelector('video')?.pause()));
   window.addEventListener('pageshow',media);
-  cards.forEach(card=>{
-    const video=card.querySelector('video');
-    if(video)video.addEventListener('error',()=>{video.dataset.failed='true';if(card===cards[active])motion.hidden=true;});
-  });
   root.classList.add('is-ready');
   root.querySelectorAll('.direction-arrow').forEach(el=>el.hidden=false);
   layout();media();

@@ -4,16 +4,15 @@
 .directions-wheel .section-head{margin-bottom:26px}
 .direction-carousel{--card-width:clamp(280px,27vw,380px);position:relative}
 .direction-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
-.direction-card{display:block;min-width:0;background:none;color:var(--white);border:0;padding:0;text-align:left;cursor:pointer;font:inherit}
+.direction-card{display:block;min-width:0;background:none;color:var(--white);border:0;padding:0;text-align:left;cursor:grab;font:inherit}
 .direction-preview{position:relative;display:block;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:var(--panel)}
 .direction-preview>img,.direction-preview>video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .direction-preview>.media-placeholder{height:100%;min-height:0;background:var(--panel-light);padding:30px}
 .direction-preview .media-placeholder>span{display:none}
 .direction-preview .media-placeholder small{max-width:180px;font-size:16px;text-align:center;padding:0}
 .direction-label{display:block;margin-top:18px;font:500 21px/1.3 var(--body);letter-spacing:-.02em;color:#e0e3ec;text-align:center;min-height:55px}
-.direction-card .direction-open{right:18px;bottom:18px;width:44px;height:44px;background:#090a0dcc;color:white;border:1px solid #ffffff30;opacity:0;transition:opacity 180ms}
-.direction-card[data-active] .direction-open{opacity:1}
-.direction-card:focus-visible{outline:3px solid #91afff;outline-offset:7px;border-radius:14px}
+
+.direction-stage:focus-visible{outline:3px solid #91afff;outline-offset:7px;border-radius:14px}
 .direction-carousel.is-ready .direction-stage{position:relative;display:block;height:calc(var(--card-width)*1.5 + 94px);perspective:1500px;touch-action:pan-y;user-select:none;cursor:grab}
 .direction-carousel.is-dragging .direction-stage{cursor:grabbing}
 .direction-carousel.is-ready .direction-card{position:absolute;top:50%;left:50%;width:var(--card-width);transform-origin:center;transition:transform 600ms cubic-bezier(.16,1,.3,1),opacity 400ms,filter 500ms;backface-visibility:hidden}
@@ -23,16 +22,11 @@
 .direction-arrow{position:absolute;top:calc((var(--card-width)*1.5 + 26px)/2);z-index:20;display:grid;place-items:center;width:56px;height:56px;border:1px solid #ffffff38;border-radius:50%;background:#15171dad;backdrop-filter:blur(10px);color:white;cursor:pointer;transition:background 160ms,transform 160ms}
 .direction-arrow:hover{background:#30333cdd;transform:scale(1.05)}
 .direction-arrow:active{transform:scale(.96)}
-.direction-arrow:focus-visible,.direction-motion:focus-visible{outline:3px solid #91afff;outline-offset:4px}
+.direction-arrow:focus-visible{outline:3px solid #91afff;outline-offset:4px}
 .direction-arrow svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .direction-prev{left:0}.direction-next{right:0}
 
-
-
-
-.direction-motion{position:absolute;z-index:20;top:24px;right:calc(50% - var(--card-width)/2 + 14px);min-height:44px;padding:8px 12px;border:1px solid #ffffff38;border-radius:8px;background:#15171dad;backdrop-filter:blur(10px);color:white;font:14px var(--body);cursor:pointer}
-
 .direction-carousel [hidden]{display:none}
 @media(max-width:980px){.direction-carousel{--card-width:300px}.direction-arrow{width:50px;height:50px}.direction-stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.directions-wheel .section-head{margin-bottom:15px}.direction-carousel{--card-width:clamp(224px,66vw,300px)}.direction-carousel.is-ready .direction-stage{height:calc(var(--card-width)*1.5 + 92px)}.direction-label{font-size:20px}.direction-arrow{width:46px;height:46px;top:calc((var(--card-width)*1.5 + 26px)/2)}.direction-prev{left:-12px}.direction-next{right:-12px}.direction-motion{font-size:13px}.direction-preview>.media-placeholder{padding:22px}}
+@media(max-width:760px){.directions-wheel .section-head{margin-bottom:15px}.direction-carousel{--card-width:clamp(224px,66vw,300px)}.direction-carousel.is-ready .direction-stage{height:calc(var(--card-width)*1.5 + 92px)}.direction-label{font-size:20px}.direction-arrow{width:46px;height:46px;top:calc((var(--card-width)*1.5 + 26px)/2)}.direction-prev{left:-12px}.direction-next{right:-12px}.direction-preview>.media-placeholder{padding:22px}}
 @media(prefers-reduced-motion:reduce){.direction-carousel.is-ready .direction-card{transition:none}.direction-arrow{transition:none}}

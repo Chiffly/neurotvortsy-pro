@@ -12,6 +12,27 @@
   window.matchMedia('(min-width: 981px)').addEventListener('change',e=>{if(e.matches)closeMenu();});
   document.addEventListener('click',e=>{if(!e.target.closest('.header'))closeMenu();});
 
+  const inlineVideos=$$('.inline-work-video');
+  const visibleVideos=new Set();
+  function syncInlineVideos(){
+    inlineVideos.forEach(video=>{
+      if(visibleVideos.has(video) && !document.hidden && !reduced.matches && !navigator.connection?.saveData){
+        if(!video.src)video.src=video.dataset.inlineSrc;
+        video.muted=true;
+        video.play().catch(()=>{});
+      }else video.pause();
+    });
+  }
+  const inlineObserver=new IntersectionObserver(entries=>{
+    entries.forEach(({target,isIntersecting})=>isIntersecting?visibleVideos.add(target):visibleVideos.delete(target));
+    syncInlineVideos();
+  },{threshold:.2});
+  inlineVideos.forEach(video=>inlineObserver.observe(video));
+  document.addEventListener('visibilitychange',syncInlineVideos);
+  reduced.addEventListener('change',syncInlineVideos);
+  window.addEventListener('pagehide',()=>inlineVideos.forEach(video=>video.pause()));
+  window.addEventListener('pageshow',syncInlineVideos);
+
   const dialog=$('#media-dialog'),stage=$('#dialog-media'),title=$('#dialog-title'),desc=$('#dialog-description'),lesson=$('#dialog-lesson');
   let returnFocus;
   function showDialog(el){returnFocus=document.activeElement;el.showModal();document.documentElement.classList.add('no-scroll');$('.dialog-close',el).focus();}
@@ -36,7 +57,7 @@
     const w=data.works.find(w=>w.id===button.dataset.work);if(!w)return;
     title.textContent=w.author||'Работа участника клуба';desc.textContent='';lesson.replaceChildren();renderWork(w);showDialog(dialog);
   }));
-  $$('[data-direction]').forEach(button=>button.addEventListener('click',()=>{
+  $$('button[data-direction]').forEach(button=>button.addEventListener('click',()=>{
     const d=data.directions.find(d=>d.id===button.dataset.direction);const w=data.works.find(w=>w.id===d.workId);
     title.textContent=d.title;desc.textContent=d.description;renderWork(w);lesson.replaceChildren();
     if(d.lesson?.url){const a=document.createElement('a');a.className='button';a.href=d.lesson.url;a.textContent=d.lesson.title||'Перейти к уроку';lesson.append(a);}
