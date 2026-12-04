@@ -60,34 +60,14 @@
   const heroVideo=$('#hero-video');
   if(heroVideo){
     const pause=$('[data-hero-pause]'),sound=$('[data-hero-sound]');
-    let userPaused=reduced.matches, inView=true, clipIndex=0;
-    if(reduced.matches){heroVideo.removeAttribute('autoplay');heroVideo.pause();}
+    if(reduced.matches)heroVideo.pause();
     const sync=()=>{pause.textContent=heroVideo.paused?'Воспроизвести':'Пауза';pause.setAttribute('aria-label',heroVideo.paused?'Воспроизвести видео':'Приостановить видео');};
-    const canPlay=()=>inView&&!document.hidden&&!$('#community-dialog')?.open&&!userPaused;
-    const resume=()=>{if(canPlay())heroVideo.play().catch(sync);else heroVideo.pause();};
-    pause.addEventListener('click',()=>{userPaused=!heroVideo.paused;resume();});
+    pause.addEventListener('click',()=>{if(heroVideo.paused)heroVideo.play().catch(()=>{});else heroVideo.pause();});
     sound.addEventListener('click',()=>{heroVideo.muted=!heroVideo.muted;sound.setAttribute('aria-pressed',String(!heroVideo.muted));sound.lastChild.textContent=heroVideo.muted?' Включить звук':' Выключить звук';});
-    function selectClip(index,play=false){
-      clipIndex=index;const w=data.heroVideos[index];if(!w)return;
-      heroVideo.poster=w.poster;heroVideo.src=w.src;heroVideo.setAttribute('aria-label',w.alt||w.title);
-      $$('[data-hero-clip]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.heroClip===w.id)));
-      if(play)userPaused=false;resume();
-    }
-    $$('[data-hero-clip]').forEach(b=>b.addEventListener('click',()=>selectClip(data.heroVideos.findIndex(w=>w.id===b.dataset.heroClip),true)));
-    heroVideo.addEventListener('ended',()=>selectClip((clipIndex+1)%data.heroVideos.length));
-    heroVideo.addEventListener('error',()=>{pause.textContent='Повторить видео';});
     heroVideo.addEventListener('play',sync);heroVideo.addEventListener('pause',sync);sync();
-    const videoObserver=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;resume();},{threshold:.1});videoObserver.observe(heroVideo);
-    document.addEventListener('visibilitychange',resume);
-    $('#community-dialog')?.addEventListener('close',resume);
-    reduced.addEventListener('change',e=>{if(e.matches){userPaused=true;resume();}});
+    const videoObserver=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)heroVideo.pause();},{threshold:.1});videoObserver.observe(heroVideo);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)heroVideo.pause();});
   }
-  $$('[data-community-open]').forEach(b=>b.addEventListener('click',()=>{
-    heroVideo?.pause();showDialog($('#community-dialog'));document.dispatchEvent(new Event('globe:assemble'));
-  }));
-  $('[data-globe-continue]')?.addEventListener('click',()=>{
-    $('#community-dialog').close();$('#works').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
-  });
   $$('img').forEach(img=>img.addEventListener('error',()=>{const p=empty('Изображение временно недоступно');p.style.height='100%';img.replaceWith(p);},{once:true}));
 
   initGlobe();
@@ -118,8 +98,6 @@
     canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,rotation};canvas.setPointerCapture(e.pointerId);});
     canvas.addEventListener('pointermove',e=>{if(!drag)return;rotation=drag.rotation+(e.clientX-drag.x)*.006;draw();});
     canvas.addEventListener('pointerup',()=>{drag=null;});canvas.addEventListener('pointercancel',()=>{drag=null;});
-    canvas.tabIndex=0;canvas.setAttribute('aria-label','Глобус с картой мира. Вращайте стрелками влево и вправо или перетаскиванием.');
-    canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rotation+=e.key==='ArrowLeft'?-.15:.15;draw();}});
     reduced.addEventListener('change',e=>{if(e.matches){paused=true;sync();draw();}});
     frame=requestAnimationFrame(tick);window.addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
   }
