@@ -1,0 +1,33 @@
+/* December event covers, composed from existing club media. */
+.schedule-section .events{display:grid;gap:14px}
+.schedule-section .event{border:1px solid #ffffff30;border-radius:14px;background:#101b4430;overflow:hidden}
+.schedule-section .event summary{grid-template-columns:176px minmax(0,1fr) 24px;align-items:center;gap:20px;padding:16px}
+.schedule-section .event summary:focus-visible{outline:3px solid white;outline-offset:-4px;border-radius:14px}
+.schedule-section .event[open]{background:#101b4450}
+.schedule-section .event-cover{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:9px;background:#11182b}
+.schedule-section .event-cover-images{display:flex;width:100%;height:100%;gap:3px;overflow:hidden}
+.schedule-section .event-cover img{display:block;width:100%;min-width:0;height:100%;object-fit:cover}
+.schedule-section .event-cover-portrait img{object-position:50% 26%}
+.schedule-section .event-cover-product{background:#e8e4dc}
+.schedule-section .event-cover-product img{object-fit:contain;mix-blend-mode:multiply}
+.schedule-section .event-cover-cinema img{object-position:50% 55%}
+.schedule-section .event-cover-editing img,.schedule-section .event-cover-review img{flex:1;width:0}
+.schedule-section .event-cover-editing .event-cover-images{padding-block:10px}
+.schedule-section .event-cover-editing:before,.schedule-section .event-cover-editing:after{content:'';position:absolute;left:8px;right:8px;height:4px;background:repeating-linear-gradient(90deg,#d9e3ff66 0 7px,transparent 7px 15px);z-index:1}
+.schedule-section .event-cover-editing:before{top:3px}
+.schedule-section .event-cover-editing:after{bottom:3px}
+.schedule-section .event-cover-review img:first-child{object-position:50% 30%}
+.schedule-section .event-cover-spark{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ca1730;color:white;box-shadow:0 2px 9px #0003}
+.schedule-section .event-cover-spark svg{width:18px;height:18px;fill:currentColor;stroke-width:1}
+.schedule-section .event-info{min-width:0}
+.schedule-section .event-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin-bottom:10px}
+.schedule-section .event time{flex-direction:row;align-items:baseline;gap:5px;white-space:nowrap}
+.schedule-section .event time strong{font:600 22px/1.1 var(--body)}
+.schedule-section .event time span{margin:0;color:white;font-size:14px}
+.schedule-section .event-format{margin:0;font-size:13px;line-height:1.35}
+.schedule-section .event-title{font-size:19px;line-height:1.35}
+.schedule-section .event .expand-icon{align-self:center}
+.schedule-section details[open]>.event-description{padding:0 60px 20px 212px;color:#e2e9ff;font-size:16px}
+@media(min-width:1440px){.schedule-section .event summary{grid-template-columns:200px minmax(0,1fr) 24px}.schedule-section details[open]>.event-description{padding-left:236px}}
+@media(min-width:761px) and (max-width:1100px){.schedule-section .event summary{grid-template-columns:130px minmax(0,1fr) 20px;gap:14px;padding:14px}.schedule-section .event-cover{aspect-ratio:1}.schedule-section .event-title{font-size:17px}.schedule-section .event-meta{gap:6px 10px}.schedule-section details[open]>.event-description{padding:0 20px 20px}}
+@media(max-width:760px){.schedule-section .events{gap:20px}.schedule-section .event summary{grid-template-columns:minmax(0,1fr) 24px;gap:18px 14px;padding:14px}.schedule-section .event-cover{grid-column:1/-1;width:100%;aspect-ratio:16/9}.schedule-section .event-info{grid-column:1}.schedule-section .event-title{font-size:20px}.schedule-section .event-meta{margin-bottom:10px;gap:8px 14px}.schedule-section .event time strong{font-size:24px}.schedule-section .event-format{font-size:14px}.schedule-section .event-cover-spark{width:32px;height:32px;right:12px;top:12px}.schedule-section details[open]>.event-description{padding:2px 18px 22px;font-size:16px}}

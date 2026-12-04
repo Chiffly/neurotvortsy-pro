@@ -74,7 +74,7 @@
   const events=$$('.event');
   function markDay(day){$$('[data-day]').forEach(b=>{const active=b.dataset.day===String(day);b.classList.toggle('is-selected',active);b.setAttribute('aria-pressed',String(active));});}
   $$('[data-day]').forEach(b=>b.addEventListener('click',()=>{events.forEach(e=>{e.open=e.id===`event-${b.dataset.day}`;});markDay(b.dataset.day);const event=document.getElementById(`event-${b.dataset.day}`);if(window.innerWidth<761)event.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'center'});}));
-  events.forEach(event=>event.addEventListener('toggle',()=>{if(event.open){events.forEach(other=>{if(other!==event)other.open=false;});markDay(event.id.replace('event-',''));}}));
+  events.forEach(event=>event.addEventListener('toggle',()=>{if(event.open){events.forEach(other=>{if(other!==event)other.open=false;});markDay(event.id.replace('event-',''));}else if(!events.some(item=>item.open))markDay(null);}));
   $$('[data-plan]').forEach(b=>b.addEventListener('click',()=>{const p=data.plans.find(p=>p.months===Number(b.dataset.plan));$('#plan-title').textContent=`Участие на ${p.title}`;$('#plan-price').textContent=`${p.price} ₽`;
     sessionStorage.setItem('neurotvortsy-selected-plan',String(p.months));showDialog($('#plan-dialog'));}));
 
