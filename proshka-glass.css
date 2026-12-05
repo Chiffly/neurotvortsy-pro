@@ -18,6 +18,9 @@
 .proshka-perch img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;transform-origin:50% 92%}
 .inside-section .proshka-avatar{width:76px;height:88px;border-radius:0;background:none;display:block;transform:none;flex-shrink:0}
 .proshka-avatar img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;transform-origin:50% 90%}
+/* A temporary geometric pixel mitten; the approved body sprite stays unchanged. */
+.proshka-avatar .proshka-hand{position:absolute;left:71%;top:41%;border-radius:0;width:20%;height:29%;opacity:0;pointer-events:none;transform-origin:28% 94%;background:#293ff5;clip-path:polygon(25% 0,75% 0,75% 16%,100% 16%,100% 52%,75% 52%,75% 100%,25% 100%,25% 52%,0 52%,0 16%,25% 16%)}
+.proshka-avatar .proshka-hand:before{content:'';position:absolute;inset:0 50% 48% 0;background:#8092ff}
 .proshka-trigger{position:absolute;inset:0;z-index:2;border:0;border-radius:inherit;background:transparent;cursor:pointer}
 .proshka-trigger:focus-visible{outline:3px solid #284bc4;outline-offset:4px}
 .inside-section .proshka-card:hover{border-color:#a9c1e6}
