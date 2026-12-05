@@ -14,6 +14,10 @@
 .work-media video,.direction-image video{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .calendar,.schedule-layout>*{min-width:0}.calendar-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.calendar-day{min-width:0}.direction-image .media-placeholder small{color:#a6b5d3}@media(max-width:390px){.calendar{padding:18px}.calendar-day{min-height:30px;font-size:14px}.calendar-grid{gap:2px}}
 
-/* Supplied anonymous testimonials: original message text, no sender or timestamp. */
-.review-message blockquote{background:#fff;color:#101419;border-radius:12px;padding:12px 14px;max-width:500px}
-.review-message blockquote p{margin:0;font:14px/1.45 Arial,sans-serif;white-space:pre-line}
+/* Two justified rows preserve screenshot proportions and align every tile edge. */
+.reviews-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:40px}
+.review-row{display:grid;grid-template-columns:var(--review-columns);gap:20px;align-items:stretch}
+.reviews-grid .review{min-width:0;border:0;padding:0;margin:0}
+.reviews-grid .review blockquote{margin:0;padding:8px;background:#fff;border-radius:12px;height:100%;display:flex;align-items:center}
+.reviews-grid .review blockquote img{display:block;width:100%;height:auto;max-width:none;border-radius:0}
+@media(max-width:760px){.review-row{grid-template-columns:1fr;gap:20px}.reviews-grid{max-width:500px;margin-inline:auto}}
