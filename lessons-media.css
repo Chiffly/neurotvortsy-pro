@@ -1,0 +1,8 @@
+/* Equal preview frames; original screenshots remain untouched. */
+.lessons-section .lesson-supplied-media{aspect-ratio:16/10;background:#111217}
+.lessons-section .lesson-supplied img{transition:none}
+.lessons-section .lesson-supplied:hover img{transform:none}
+.lessons-section .lesson-supplied-media>img{width:100%;height:100%;object-fit:contain}
+.lesson-screen-layout{height:100%;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 12.8%;align-items:center;gap:6px;padding:8px}
+.lesson-crop{position:relative;width:100%;overflow:hidden}
+.lesson-crop img{position:absolute;width:var(--crop-width);height:auto;max-width:none;left:var(--crop-left);top:var(--crop-top)}
