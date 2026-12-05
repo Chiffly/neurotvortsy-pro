@@ -94,14 +94,38 @@
   initGlobe();
   async function initGlobe(){
     const canvas=$('#globe'),ctx=canvas.getContext('2d');if(!ctx)return;
-    const toggle=$('.globe-toggle');let paused=reduced.matches,visible=false,rotation=.35,last=0,frame=0,drag=null,coast=[];
+    let visible=false,frame=0,drag=null,coast=[],velocity=0,spinAxis=[0,1,0];
+    const normalize=q=>{const n=Math.hypot(...q);return q.map(v=>v/n);};
+    function multiply(a,b){
+      const [x,y,z,w]=a,[X,Y,Z,W]=b;
+      return [w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W,w*W-x*X-y*Y-z*Z];
+    }
+    function axisAngle(axis,angle){const s=Math.sin(angle/2);return [...axis.map(v=>v*s),Math.cos(angle/2)];}
+    const initial=multiply(axisAngle([1,0,0],-.15),axisAngle([0,1,0],.35));
+    let orientation=[...initial];
+    function between(a,b){
+      const cross=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+      const dot=a.reduce((sum,v,i)=>sum+v*b[i],0);
+      if(dot<-.999999){const axis=Math.abs(a[0])<.9?[0,a[2],-a[1]]:[-a[2],0,a[0]];return [...normalize(axis),0];}
+      return normalize([...cross,1+dot]);
+    }
+    function trackball(e){
+      const r=canvas.getBoundingClientRect(),radius=r.width*275/700;
+      const x=(e.clientX-r.left-r.width/2)/radius,y=-(e.clientY-r.top-r.height/2)/radius;
+      const length=x*x+y*y;
+      return length>1?[x/Math.sqrt(length),y/Math.sqrt(length),0]:[x,y,Math.sqrt(1-length)];
+    }
     const rad=Math.PI/180;
     try{
       const response=await fetch(data.worldUrl);if(!response.ok)throw Error('map');const world=await response.json();
       const features=world.type==='FeatureCollection'?world.features:[world];
       features.forEach(f=>{const g=f.geometry||f;const polygons=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];polygons.forEach(poly=>poly.forEach(ring=>coast.push(ring.filter((_,i)=>i%1===0).map(([lon,lat])=>{const a=lat*rad,b=lon*rad;return [Math.cos(a)*Math.sin(b),Math.sin(a),Math.cos(a)*Math.cos(b)];}))));});
     }catch{canvas.setAttribute('aria-label','Схематический глобус; карта временно недоступна');}
-    function project(point){const [x,y,z]=point,c=Math.cos(rotation),s=Math.sin(rotation);const X=x*c+z*s,Z=z*c-x*s;const tilt=-.15;return [350+X*275,350-(y*Math.cos(tilt)-Z*Math.sin(tilt))*275,Z*Math.cos(tilt)+y*Math.sin(tilt)];}
+    function project(point){
+      const [x,y,z,w]=orientation,[X,Y,Z]=point;
+      const tx=2*(y*Z-z*Y),ty=2*(z*X-x*Z),tz=2*(x*Y-y*X);
+      return [350+(X+w*tx+y*tz-z*ty)*275,350-(Y+w*ty+z*tx-x*tz)*275,Z+w*tz+x*ty-y*tx];
+    }
     function geo(lon,lat){const a=lat*rad,b=lon*rad;return [Math.cos(a)*Math.sin(b),Math.sin(a),Math.cos(a)*Math.cos(b)];}
     function line(points,color,width=1){ctx.beginPath();let drawing=false;for(const p of points){const [x,y,z]=project(p);if(z<0){drawing=false;continue;}if(!drawing){ctx.moveTo(x,y);drawing=true;}else ctx.lineTo(x,y);}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
     function draw(){
@@ -112,14 +136,51 @@
       coast.forEach(r=>line(r,'#91b0ff',1.2));
       ctx.save();ctx.translate(350,350);ctx.rotate(-.35);ctx.beginPath();ctx.ellipse(0,0,330,110,0,0,Math.PI*2);ctx.strokeStyle='#516ec266';ctx.lineWidth=1;ctx.stroke();ctx.restore();
     }
-    function tick(time){if(visible&&!paused&&!document.hidden&&!drag){if(last)rotation+=(Math.min(time-last,45))*.000065;draw();}last=time;frame=requestAnimationFrame(tick);}
-    function sync(){toggle.textContent=paused?'Вращать глобус':'Приостановить вращение';toggle.setAttribute('aria-pressed',String(paused));}
-    toggle.addEventListener('click',()=>{paused=!paused;sync();draw();});sync();draw();
-    new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)draw();},{threshold:.05}).observe(canvas);
-    canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,rotation};canvas.setPointerCapture(e.pointerId);});
-    canvas.addEventListener('pointermove',e=>{if(!drag)return;rotation=drag.rotation+(e.clientX-drag.x)*.006;draw();});
-    canvas.addEventListener('pointerup',()=>{drag=null;});canvas.addEventListener('pointercancel',()=>{drag=null;});
-    reduced.addEventListener('change',e=>{if(e.matches){paused=true;sync();draw();}});
-    frame=requestAnimationFrame(tick);window.addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
+    function stop(){cancelAnimationFrame(frame);frame=0;velocity=0;}
+    function coastAfterRelease(){
+      let last=performance.now();
+      function tick(time){
+        if(!visible||document.hidden||reduced.matches){stop();return;}
+        const dt=Math.min(time-last,40);last=time;
+        orientation=normalize(multiply(axisAngle(spinAxis,velocity*dt),orientation));
+        velocity*=Math.exp(-dt/145);draw();
+        if(velocity>.000035)frame=requestAnimationFrame(tick);else stop();
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    function finish(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      const inertia=e.type==='pointerup'&&performance.now()-drag.lastTime<100&&!reduced.matches&&velocity>.000035;
+      drag=null;canvas.classList.remove('is-dragging');
+      if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
+      if(inertia)coastAfterRelease();else stop();
+    }
+    canvas.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0||drag)return;
+      stop();const point=trackball(e);
+      drag={id:e.pointerId,start:point,last:point,orientation:[...orientation],lastTime:performance.now()};
+      canvas.setPointerCapture(e.pointerId);canvas.classList.add('is-dragging');
+    });
+    canvas.addEventListener('pointermove',e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      const point=trackball(e),now=performance.now(),delta=between(drag.last,point);
+      const sine=Math.hypot(...delta.slice(0,3)),angle=2*Math.atan2(sine,delta[3]);
+      if(sine>.00001){spinAxis=delta.slice(0,3).map(v=>v/sine);velocity=Math.min(angle/Math.max(now-drag.lastTime,8),.006);}
+      else velocity=0;
+      orientation=normalize(multiply(between(drag.start,point),drag.orientation));
+      drag.last=point;drag.lastTime=now;draw();
+    });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,finish));
+    canvas.addEventListener('keydown',e=>{
+      const turns={ArrowLeft:[[0,1,0],-.18],ArrowRight:[[0,1,0],.18],ArrowUp:[[1,0,0],-.18],ArrowDown:[[1,0,0],.18]};
+      if(e.key!=='Home'&&!turns[e.key])return;
+      e.preventDefault();stop();
+      orientation=e.key==='Home'?[...initial]:normalize(multiply(axisAngle(...turns[e.key]),orientation));draw();
+    });
+    new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)draw();else stop();},{threshold:.05}).observe(canvas);
+    reduced.addEventListener('change',()=>{if(reduced.matches)stop();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+    window.addEventListener('pagehide',stop);
+    draw();
   }
 })();

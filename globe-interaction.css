@@ -1,0 +1,4 @@
+/* The globe itself is the drag surface; no extra visible controls. */
+.globe-wrap canvas{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.globe-wrap canvas.is-dragging{cursor:grabbing}
+.globe-wrap canvas:focus-visible{outline:2px solid #91afff;outline-offset:3px;border-radius:50%}
