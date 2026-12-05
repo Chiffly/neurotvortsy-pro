@@ -1,0 +1,68 @@
+/* Pricing-only skin. Card geometry, typography and content stay unchanged. */
+#pricing .plan {
+  --plan-rgb: 83, 218, 155;
+  --plan-x: 50%;
+  --plan-y: 0%;
+  isolation: isolate;
+  background: linear-gradient(145deg, #66799025, #28334520 42%, #111722c9), #11141be8;
+  border-color: #b7cde63d;
+  box-shadow: inset 0 1px 0 #e7f3ff26, inset 0 -1px 0 #0005;
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  transition: border-color .35s ease-out, box-shadow .35s ease-out;
+}
+#pricing .plan:nth-child(2) { --plan-rgb: 112, 157, 255; }
+#pricing .plan:nth-child(3) { --plan-rgb: 247, 198, 92; }
+#pricing .plan.recommended {
+  background: linear-gradient(145deg, #8caef526, #385db22b 44%, #111b34d9), #111a2de8;
+  border-color: #739be480;
+}
+#pricing .recommendation {
+  background: linear-gradient(120deg, #6d8fd268, #31568eaa 45%, #233d73cc), #182a4e;
+  box-shadow: inset 0 1px 0 #e2eeff52;
+}
+#pricing .plan::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse at var(--plan-x) var(--plan-y), rgba(var(--plan-rgb), .13), transparent 68%);
+  opacity: 0;
+  transition: opacity .35s ease-out;
+}
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  #pricing .plan::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(240px circle at var(--plan-x) var(--plan-y), #fff 0%, rgba(var(--plan-rgb), .95) 24%, rgba(var(--plan-rgb), .12) 76%, transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity .35s ease-out;
+  }
+}
+#pricing .plan:focus-within {
+  border-color: rgba(var(--plan-rgb), .78);
+  box-shadow: inset 0 1px 0 #eef7ff30, 0 12px 30px -22px rgba(var(--plan-rgb), .6);
+}
+#pricing .plan:focus-within::before,
+#pricing .plan:focus-within::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  #pricing .plan:hover {
+    border-color: rgba(var(--plan-rgb), .78);
+    box-shadow: inset 0 1px 0 #eef7ff30, 0 12px 30px -22px rgba(var(--plan-rgb), .6);
+  }
+  #pricing .plan:hover::before,
+  #pricing .plan:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pricing .plan, #pricing .plan::before, #pricing .plan::after { transition: none; }
+}
