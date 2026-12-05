@@ -1,0 +1,3 @@
+/* Supplied screens stay fully visible; the community recording uses the existing inline player. */
+.practice-section .step-media{aspect-ratio:16/10;background:var(--ink);border-radius:12px;overflow:hidden}
+.practice-section .step-media img,.practice-section .step-media video{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
