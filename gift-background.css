@@ -1,0 +1,8 @@
+/* Only the gift backdrop: the folder, paper interactions and copy stay untouched. */
+.gift-folder-section{isolation:isolate;background:#070e1c}
+.gift-fluid{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 52% 72% at 15% 55%,#234d8c88,transparent 76%),radial-gradient(ellipse 37% 70% at 87% 14%,#244c9252,transparent 76%),radial-gradient(ellipse 45% 45% at 72% 100%,#1b3d783d,transparent 75%),#070e1c}
+.gift-fluid::before{content:'';position:absolute;inset:-15%;background:radial-gradient(ellipse 13% 70% at 34% 40%,#427adb38,transparent 72%),radial-gradient(ellipse 10% 62% at 68% 60%,#386dd930,transparent 73%);transform:rotate(-26deg);filter:blur(28px);pointer-events:none}
+.gift-fluid::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#070e1c44,transparent 30%,transparent 73%,#070e1c66);pointer-events:none}
+.gift-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:760px){.gift-fluid{background:radial-gradient(ellipse 100% 35% at 10% 75%,#234d8c80,transparent 76%),radial-gradient(ellipse 100% 35% at 100% 20%,#244c9252,transparent 76%),#070e1c}.gift-fluid::before{opacity:.6}}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){.gift-trail{display:none}}

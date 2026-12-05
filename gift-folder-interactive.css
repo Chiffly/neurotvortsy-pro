@@ -17,8 +17,8 @@
 .paper-example{display:block;font:500 clamp(11px,1.1vw,15px)/1.65 var(--body);padding-left:9px;border-left:1px solid #6d8cbf}
 .demiurg-paper:focus-visible{outline:2px solid #fff}
 .demiurg-paper:focus-visible .paper-surface{transform:translateY(-24px);box-shadow:0 22px 30px -10px #050d2370}
-@media(hover:hover) and (pointer:fine){.demiurg-paper:hover .paper-surface{transform:translateY(-24px);box-shadow:0 22px 30px -10px #050d2370}}
-.demiurg-paper:active .paper-surface{transform:translateY(-24px)}
+.demiurg-paper[data-paper-active] .paper-surface{transform:translateY(-24px);box-shadow:0 22px 30px -10px #050d2370}
+
 .folder-back{z-index:0;transform:translateZ(-12px);clip-path:inset(0 0 5.5% 0)}
 .folder-front{z-index:3;transform:translateZ(12px);clip-path:polygon(0 35%,10% 32%,90% 32%,100% 35%,100% 94.5%,0 94.5%);filter:none}
 .demiurg-folder-label{position:absolute;z-index:4;left:15%;top:57%;width:78%;color:#12243f;transform:translateZ(16px);pointer-events:none}
@@ -31,7 +31,7 @@
 .gift-folder-section .gift-simple-clock b{opacity:.65}
 @media(max-width:980px) and (min-width:761px){.paper-surface{padding:14px 10px}.paper-type{margin-bottom:10px}.gift-folder-section .gift-countdown-label{font-size:14px}}
 @media(max-width:760px){.gift-folder-section{padding-block:60px}.gift-folder-section .gift-layout{grid-template-columns:1fr;gap:28px}.demiurg-art{order:2;max-width:440px;margin:12px auto 0}.gift-folder-section .gift-simple-clock{font-size:clamp(48px,12.5vw,76px)}.paper-type{font-size:12px}.paper-heading{font-size:17px}.paper-example{font-size:13px}.paper-surface{padding:17px 12px}.gift-folder-section .gift-countdown-label{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.paper-surface{transition:none}.demiurg-paper:hover .paper-surface,.demiurg-paper:focus-visible .paper-surface,.demiurg-paper:active .paper-surface{transform:none}}
+@media(prefers-reduced-motion:reduce){.paper-surface{transition:none}.demiurg-paper[data-paper-active] .paper-surface,.demiurg-paper:focus-visible .paper-surface{transform:none}}
 
 @media(max-width:760px){.demiurg-folder-label strong{font-size:clamp(30px,8.5vw,43px)}.demiurg-folder-label>span{font-size:10px;margin-bottom:15px}.demiurg-folder-label small{font-size:10px}.paper-surface{padding:14px 10px}.paper-type{font-size:10px;margin-bottom:11px}.paper-heading{font-size:14px}.paper-example{font-size:11px}}
 
