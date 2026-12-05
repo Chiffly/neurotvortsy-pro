@@ -1,0 +1,7 @@
+/* Original five-work grid: three images, then horizontal film + fourth image. */
+#works .selected-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}
+#works .selected-gallery .gallery-landscape{grid-column:1/3}
+#works .selected-gallery .gallery-landscape .work-media{aspect-ratio:16/9;height:auto;max-height:none;background:#08090b}
+#works .selected-gallery .gallery-landscape video{display:block;width:100%;height:100%;object-fit:contain}
+#works .selected-gallery .gallery-character img{object-fit:contain;background:#ac9a91}
+@media(max-width:760px){#works .selected-gallery{grid-template-columns:minmax(0,1fr);gap:30px}#works .selected-gallery>figure{grid-column:auto}#works .selected-gallery .gallery-landscape .work-media{aspect-ratio:16/9}}
