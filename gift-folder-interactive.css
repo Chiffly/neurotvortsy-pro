@@ -1,22 +1,24 @@
 /* Demiurg: one tactile folder, restrained glass, no continuous animation. */
-.gift-folder-section{position:relative;background:radial-gradient(ellipse at 9% 32%,#385e9f80,transparent 58%),linear-gradient(115deg,#18294c,#1c3771 58%,#152344);padding-block:74px}
+.gift-folder-section{position:relative;background:radial-gradient(ellipse at 20% 48%,#254b8290,transparent 53%),radial-gradient(ellipse at 58% 100%,#1d37664d,transparent 68%),linear-gradient(115deg,#0b1425,#101c33 57%,#090f1c);padding-block:74px}
 .gift-folder-section .gift-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(35px,5vw,76px)}
 .demiurg-art{position:relative;width:100%;aspect-ratio:1.04;perspective:1000px;user-select:none;-webkit-user-select:none}
-.demiurg-scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--folder-x,6deg)) rotateY(var(--folder-y,-9deg)) rotateZ(-4deg);transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.demiurg-scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(6deg) rotateY(-9deg) rotateZ(-4deg)}
 .demiurg-folder-image{position:absolute;z-index:3;bottom:0;left:-3%;width:106%;height:auto;pointer-events:none;filter:none}
-.demiurg-paper{position:absolute;z-index:2;top:22%;width:25%;height:46%;padding:20px 15px;border-radius:12px;background:linear-gradient(140deg,#fff,#e5edfc);color:#152846;box-shadow:0 12px 26px -8px #07162b80;transform:rotate(var(--paper-angle));transform-origin:50% 85%;transition:transform .42s cubic-bezier(.16,1,.3,1),box-shadow .42s;outline-offset:5px;cursor:default}
-.paper-video{left:15%;--paper-angle:-7deg;background:linear-gradient(140deg,#ecf9ff,#cbdcf1)}
+.demiurg-paper{position:absolute;z-index:2;top:22%;width:25%;height:46%;transform:rotate(var(--paper-angle));transform-origin:50% 85%;outline-offset:5px;cursor:default}
+.paper-surface{display:block;width:100%;height:100%;padding:20px 15px;border-radius:12px;background:var(--paper-fill,linear-gradient(140deg,#fff,#e5edfc));color:#152846;box-shadow:0 12px 26px -8px #07162b80;transition:transform .48s cubic-bezier(.22,1,.36,1),box-shadow .48s;pointer-events:none}
+.paper-video{left:15%;--paper-angle:-7deg;--paper-fill:linear-gradient(140deg,#ecf9ff,#cbdcf1)}
 .paper-guide{left:38%;top:17%;--paper-angle:1deg}
-.paper-examples{left:60%;top:23%;--paper-angle:8deg;background:linear-gradient(140deg,#e6efff,#bdcfea)}
+.paper-examples{left:60%;top:23%;--paper-angle:8deg;--paper-fill:linear-gradient(140deg,#e6efff,#bdcfea)}
 .paper-type{display:block;font:600 clamp(10px,1vw,13px)/1.2 var(--body);letter-spacing:.08em;margin-bottom:16px}
 .paper-heading{display:block;font:600 clamp(14px,1.5vw,20px)/1.2 var(--body);margin-bottom:14px}
 .paper-video-frame{display:grid;place-items:center;aspect-ratio:1.65;border-radius:7px;background:linear-gradient(135deg,#284b91,#112649);color:#cbdfff;margin-bottom:15px}
 .paper-video-frame svg{width:26px;height:26px;fill:currentColor;stroke:none}
 .paper-line{display:block;height:4px;border-radius:3px;background:#a1b3cd;margin:8px 0}.paper-line.short{width:60%}
 .paper-example{display:block;font:500 clamp(11px,1.1vw,15px)/1.65 var(--body);padding-left:9px;border-left:1px solid #6d8cbf}
-.demiurg-paper:focus-visible{outline:2px solid #fff;transform:translateY(-24px) rotate(var(--paper-angle)) scale(1.055);box-shadow:0 26px 34px -10px #050d2370}
-@media(hover:hover) and (pointer:fine){.demiurg-paper:hover{transform:translateY(-24px) rotate(var(--paper-angle)) scale(1.055);box-shadow:0 26px 34px -10px #050d2370}}
-.demiurg-paper:active{transform:translateY(-18px) rotate(var(--paper-angle)) scale(1.03)}
+.demiurg-paper:focus-visible{outline:2px solid #fff}
+.demiurg-paper:focus-visible .paper-surface{transform:translateY(-24px);box-shadow:0 22px 30px -10px #050d2370}
+@media(hover:hover) and (pointer:fine){.demiurg-paper:hover .paper-surface{transform:translateY(-24px);box-shadow:0 22px 30px -10px #050d2370}}
+.demiurg-paper:active .paper-surface{transform:translateY(-24px)}
 .folder-back{z-index:0;transform:translateZ(-12px);clip-path:inset(0 0 5.5% 0)}
 .folder-front{z-index:3;transform:translateZ(12px);clip-path:polygon(0 35%,10% 32%,90% 32%,100% 35%,100% 94.5%,0 94.5%);filter:none}
 .demiurg-folder-label{position:absolute;z-index:4;left:15%;top:57%;width:78%;color:#12243f;transform:translateZ(16px);pointer-events:none}
@@ -27,12 +29,12 @@
 .gift-folder-section .gift-countdown-label{font-size:15px;line-height:1.4;margin:0 0 9px;color:#dbe7ff}
 .gift-folder-section .gift-simple-clock{font-size:clamp(56px,6.7vw,92px);font-weight:500;line-height:1;letter-spacing:-.025em;gap:2px}
 .gift-folder-section .gift-simple-clock b{opacity:.65}
-@media(max-width:980px) and (min-width:761px){.demiurg-paper{padding:14px 10px}.paper-type{margin-bottom:10px}.gift-folder-section .gift-countdown-label{font-size:14px}}
-@media(max-width:760px){.gift-folder-section{padding-block:60px}.gift-folder-section .gift-layout{grid-template-columns:1fr;gap:28px}.demiurg-art{order:2;max-width:440px;margin:12px auto 0}.gift-folder-section .gift-simple-clock{font-size:clamp(48px,12.5vw,76px)}.paper-type{font-size:12px}.paper-heading{font-size:17px}.paper-example{font-size:13px}.demiurg-paper{padding:17px 12px}.gift-folder-section .gift-countdown-label{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.demiurg-paper{transition:none}.demiurg-paper:hover,.demiurg-paper:focus-visible,.demiurg-paper:active{transform:rotate(var(--paper-angle))}}
+@media(max-width:980px) and (min-width:761px){.paper-surface{padding:14px 10px}.paper-type{margin-bottom:10px}.gift-folder-section .gift-countdown-label{font-size:14px}}
+@media(max-width:760px){.gift-folder-section{padding-block:60px}.gift-folder-section .gift-layout{grid-template-columns:1fr;gap:28px}.demiurg-art{order:2;max-width:440px;margin:12px auto 0}.gift-folder-section .gift-simple-clock{font-size:clamp(48px,12.5vw,76px)}.paper-type{font-size:12px}.paper-heading{font-size:17px}.paper-example{font-size:13px}.paper-surface{padding:17px 12px}.gift-folder-section .gift-countdown-label{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.paper-surface{transition:none}.demiurg-paper:hover .paper-surface,.demiurg-paper:focus-visible .paper-surface,.demiurg-paper:active .paper-surface{transform:none}}
 
-@media(max-width:760px){.demiurg-folder-label strong{font-size:clamp(30px,8.5vw,43px)}.demiurg-folder-label>span{font-size:10px;margin-bottom:15px}.demiurg-folder-label small{font-size:10px}.demiurg-paper{padding:14px 10px}.paper-type{font-size:10px;margin-bottom:11px}.paper-heading{font-size:14px}.paper-example{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.demiurg-scene{transition:none;transform:rotateZ(-4deg)}}
+@media(max-width:760px){.demiurg-folder-label strong{font-size:clamp(30px,8.5vw,43px)}.demiurg-folder-label>span{font-size:10px;margin-bottom:15px}.demiurg-folder-label small{font-size:10px}.paper-surface{padding:14px 10px}.paper-type{font-size:10px;margin-bottom:11px}.paper-heading{font-size:14px}.paper-example{font-size:11px}}
+
 
 /* Larger display numerals anchor the copy; the folder has no cast shadow. */
 .demiurg-copy{min-width:0;display:flex;flex-direction:column;justify-content:center;min-height:500px;padding-block:4px}
