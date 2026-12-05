@@ -1,4 +1,4 @@
-/* Proshka hops between tabs and waves only in the helper card. */
+/* Proshka hops between tabs and gently sways only in the helper card. */
 (() => {
   'use strict';
   const section=document.querySelector('#inside');
@@ -8,10 +8,10 @@
   if(!perch||!tabs)return;
   const sprite=perch.querySelector('img');
   const card=section.querySelector('.proshka-card');
-  const cardHand=card?.querySelector('.proshka-hand');
+  const cardSprite=card?.querySelector('.proshka-avatar img');
   const trigger=section.querySelector('.proshka-trigger');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const waves=new Map();
+  let sway=null;
   let flight=null,squash=null,frame=0,visible=false,ready=false;
   const selected=()=>tabs.querySelector('[aria-selected="true"]');
   const position=(x,y)=>`translate3d(${x}px,${y}px,0)`;
@@ -44,30 +44,26 @@
     }
     ready=true;
   }
-  function cancelWave(hand){
-    waves.get(hand)?.cancel();waves.delete(hand);hand?.classList.remove('is-waving');
+  function cancelSway(){
+    sway?.cancel();sway=null;cardSprite?.classList.remove('is-swaying');
   }
-  function wave(hand){
-    cancelWave(hand);
-    if(!hand?.animate||document.hidden)return;
-    const frames=reduced.matches?[
-      {opacity:1},{opacity:1,offset:.12},{opacity:1,offset:.85},{opacity:0}
-    ]:[
-      {opacity:1,transform:'rotate(-24deg)',offset:0},
-      {opacity:1,transform:'rotate(-24deg)',offset:.08},
-      {opacity:1,transform:'rotate(24deg)',offset:.24},
-      {opacity:1,transform:'rotate(-20deg)',offset:.4},
-      {opacity:1,transform:'rotate(22deg)',offset:.56},
-      {opacity:1,transform:'rotate(-16deg)',offset:.72},
-      {opacity:1,transform:'rotate(8deg)',offset:.88},
-      {opacity:0,transform:'rotate(0deg)',offset:1}
-    ];
-    hand.classList.add('is-waving');
-    const animation=hand.animate(frames,{duration:reduced.matches?650:1050,easing:'ease-in-out'});
-    waves.set(hand,animation);
+  function swayCard(){
+    const start=cardSprite?getComputedStyle(cardSprite).transform:'none';
+    cancelSway();
+    if(!cardSprite?.animate||document.hidden||reduced.matches)return;
+    cardSprite.classList.add('is-swaying');
+    const animation=cardSprite.animate([
+      {transform:start,offset:0},
+      {transform:'rotate(-6deg)',offset:.2},
+      {transform:'rotate(5deg)',offset:.43},
+      {transform:'rotate(-3deg)',offset:.65},
+      {transform:'rotate(1deg)',offset:.83},
+      {transform:'rotate(0deg)',offset:1}
+    ],{duration:850,easing:'ease-in-out'});
+    sway=animation;
     animation.onfinish=()=>{
-      if(waves.get(hand)!==animation)return;
-      waves.delete(hand);hand.classList.remove('is-waving');
+      if(sway!==animation)return;
+      sway=null;cardSprite.classList.remove('is-swaying');
     };
   }
   function select(){
@@ -79,12 +75,12 @@
   const visibility=new IntersectionObserver(entries=>{
     for(const entry of entries){
       if(entry.target===wrap){visible=entry.isIntersecting;if(!visible){cancelAnimationFrame(frame);frame=0;place(false);}}
-      else if(!entry.isIntersecting)cancelWave(cardHand);
+      else if(!entry.isIntersecting)cancelSway();
     }
   },{threshold:0});
   visibility.observe(wrap);if(card)visibility.observe(card);
-  trigger?.addEventListener('click',()=>wave(cardHand));
-  const stop=()=>{cancelAnimationFrame(frame);frame=0;cancelWave(cardHand);place(false);};
+  trigger?.addEventListener('click',swayCard);
+  const stop=()=>{cancelAnimationFrame(frame);frame=0;cancelSway();place(false);};
   reduced.addEventListener('change',stop);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   window.addEventListener('pagehide',stop);
