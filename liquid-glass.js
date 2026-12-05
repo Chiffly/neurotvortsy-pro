@@ -5,7 +5,7 @@
   'use strict';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const fine=matchMedia('(hover: hover) and (pointer: fine)');
-  const selector='.button,.direction-arrow,.showreel-toggle,.globe-toggle,.menu-toggle,.dialog-close,.cinema-controls button,.header .login,.calendar-day.has-event,.club-tab,.club-panel,.permanent-cards article';
+  const selector='.button,.direction-arrow,.showreel-toggle,.globe-toggle,.menu-toggle,.dialog-close,.cinema-controls button,.header .login,.calendar-day.has-event,.club-tab,.club-panel,.permanent-cards article,.author-glass .author-copy,.author-glass .author-photo,.gift-glass .gift-layout';
   let frame=0,point=null,lit=null;
   function clear(){
     cancelAnimationFrame(frame);frame=0;point=null;
