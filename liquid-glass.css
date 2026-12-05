@@ -1,0 +1,25 @@
+/* Pointer-local light adapted from React Bits SpotlightCard.
+   Copyright (c) 2026 David Haz; react-bits-license.txt. */
+:root{--glass-edge:#d6e8ff66;--glass-dark:linear-gradient(140deg,#718fb638,#23344d8c 46%,#0b1325cf);--glass-blue:linear-gradient(135deg,#30568ff2,#213f81e8 43%,#102352f2);--glass-reflection:radial-gradient(ellipse at var(--light-x,24%) var(--light-y,0%),#cae9ff2e,transparent 66%)}
+.button,.direction-arrow,.showreel-toggle,.globe-toggle,.menu-toggle,.dialog-close,.cinema-controls button,.header .login,.calendar-day.has-event{background:var(--glass-reflection),var(--glass-dark);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 #ffffff66,inset 0 -1px 0 #b1c9ff1a,0 8px 20px -10px #00000066;backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);color:#fff;transition:border-color 180ms,box-shadow 180ms,background-color 180ms,transform 180ms}
+.button{background:var(--glass-reflection),var(--glass-blue)}
+.button:hover,.button:active{background:var(--glass-reflection),var(--glass-blue);transform:none}
+.button-white,.button-white:hover{background:radial-gradient(ellipse at var(--light-x,24%) var(--light-y,0%),#ffffffed,transparent 72%),linear-gradient(135deg,#ffffffdd,#dce8f4b8 52%,#f8fbffe8);color:#101c35;border-color:#fff9}
+.button-outline,.button-outline:hover{background:var(--glass-reflection),var(--glass-dark);color:#fff}
+.direction-arrow:hover,.showreel-toggle:hover,.globe-toggle:hover,.menu-toggle:hover,.dialog-close:hover,.cinema-controls button:hover,.header .login:hover{background:var(--glass-reflection),var(--glass-dark)}
+.button:hover,.direction-arrow:hover,.showreel-toggle:hover,.globe-toggle:hover,.menu-toggle:hover,.dialog-close:hover,.cinema-controls button:hover,.header .login:hover{border-color:#e2f1ffb3;box-shadow:inset 0 1px 0 #ffffffa6,inset 0 -1px 0 #b1c9ff33,0 10px 24px -10px #00000073}
+.button:active,.direction-arrow:active,.showreel-toggle:active,.globe-toggle:active{box-shadow:inset 0 2px 6px #00000033,inset 0 -1px 0 #ffffff40;transform:scale(.98)}
+.header .login{border-radius:999px;padding:9px 16px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+.menu-toggle{border-radius:12px;flex-shrink:0}
+.globe-toggle{color:#e0eaff}
+.showreel-toggle,.cinema-controls button{--glass-dark:linear-gradient(140deg,#263e59e6,#17243dcc 46%,#0b1325e6)}
+.schedule-glass .calendar-day.has-event{background:var(--glass-reflection),var(--glass-dark);border-color:#c5ddff3d;box-shadow:inset 0 1px 0 #ffffff3d,0 5px 12px -8px #0009}
+.schedule-glass .calendar-day.has-event:hover{background:var(--glass-reflection),var(--glass-blue)}
+.schedule-glass .calendar-day.has-event.is-selected,.schedule-glass .calendar-day.has-event.is-selected:hover{background:var(--glass-reflection),var(--glass-blue);border-color:#d6e8ffb3;box-shadow:inset 0 1px 0 #ffffff99,0 7px 15px -8px #0009}
+.faq summary .expand-icon{border:1px solid #c9d6ec;border-radius:50%;background:radial-gradient(circle at 30% 10%,#ffffffed,#e1e9f2ad);box-shadow:inset 0 1px 0 #fff,0 5px 12px -8px #30436966;width:32px;height:32px;display:grid;place-items:center}
+.faq summary .expand-icon svg{width:20px;height:20px}
+.button:focus-visible,.direction-arrow:focus-visible,.showreel-toggle:focus-visible,.globe-toggle:focus-visible,.menu-toggle:focus-visible,.dialog-close:focus-visible,.header .login:focus-visible{outline:3px solid #91afff;outline-offset:4px}
+.button[aria-disabled=true],button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+@media(max-width:760px){.header .login{display:none}.menu-toggle{padding:7px}.button,.direction-arrow,.showreel-toggle,.globe-toggle,.menu-toggle{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
+@media(prefers-reduced-motion:reduce){.button,.direction-arrow,.showreel-toggle,.globe-toggle,.menu-toggle,.dialog-close,.cinema-controls button,.header .login{transition:none}.button:active,.direction-arrow:active,.showreel-toggle:active,.globe-toggle:active{transform:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.button,.direction-arrow,.showreel-toggle,.globe-toggle,.menu-toggle,.dialog-close,.cinema-controls button,.header .login{background-color:#142343}.button-white{background-color:#e8eff8}}
