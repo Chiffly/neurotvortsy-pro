@@ -1,0 +1,9 @@
+/* Footer copied from жИИзнь 2.0 / intensive.css; original variables resolved locally. */
+.legal-footer{padding:42px max(48px,calc((100% - 1184px)/2));background:#080808;color:#ceccc2;font:400 15px/1.6 'Onest',sans-serif}
+.legal-footer .footer-grid{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.legal-footer .footer-links{display:flex;flex-wrap:wrap;gap:12px 22px}
+.legal-footer .footer-links a{text-decoration:underline}
+@media(max-width:700px){
+ .legal-footer .footer-grid{flex-direction:column;align-items:flex-start}
+ .legal-footer{padding-inline:24px}
+}
